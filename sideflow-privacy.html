@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SideFlow Privacy Policy</title>
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: #0f172a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --accent: #3b82f6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+      }
+    }
+    *{ box-sizing: border-box; }
+    body{
+      margin:0; font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(90rem 50rem at 20% -20%, rgba(59,130,246,.08), transparent 60%),
+                  radial-gradient(90rem 50rem at 120% 120%, rgba(59,130,246,.08), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap{
+      max-width: 880px; margin: min(8vh,4rem) auto; padding: 0 1.25rem;
+    }
+    .card{
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: clamp(1rem, 2vw + 1rem, 2rem); box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    }
+    h1{ font-size: clamp(1.6rem, 1.6rem + 1.2vw, 2.2rem); line-height:1.2; margin: 0 0 .25rem; }
+    .sub{ color: var(--muted); margin: 0 0 1.5rem; }
+    h2{ font-size: clamp(1.1rem, 1rem + .8vw, 1.4rem); margin: 1.5rem 0 .5rem; }
+    h3{ font-size: 1.05rem; margin: 1rem 0 .35rem; }
+    p{ margin: .25rem 0 .75rem; }
+    ul{ margin: .25rem 0 .75rem 1.25rem; }
+    code, .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .table{
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: .5rem 0 1rem;
+    }
+    table{ width:100%; border-collapse: collapse; }
+    th, td{ padding: .6rem .75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th{ text-align: left; font-weight:600; background: color-mix(in oklab, var(--panel) 94%, white); }
+    tr:last-child td{ border-bottom: 0; }
+    a{ color: var(--accent); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+    footer{ margin-top: 1.25rem; color: var(--muted); font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card">
+      <header>
+        <h1>SideFlow Privacy Policy</h1>
+        <p class="sub"><strong>Effective Date:</strong> 2025-03-19 &nbsp;·&nbsp; <strong>Last Updated:</strong> 2025-03-19</p>
+      </header>
+
+      <section>
+        <h2>1. Overview</h2>
+        <p>SideFlow is a Chrome extension that lets you open and manage web pages inside Chrome’s side panel.
+           This policy explains what information SideFlow handles, how it is used, and your choices.</p>
+      </section>
+
+      <section>
+        <h2>2. Information We Collect and Store</h2>
+        <p>SideFlow does not collect or transmit personal information to the developer or to third parties.
+           The extension stores a small amount of data locally on your device to provide its features:</p>
+        <div class="table">
+          <table>
+            <thead>
+              <tr><th>Data Element</th><th>Purpose</th><th>Storage Location</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Favorite URLs and labels</td><td>Quick access to frequently used sites</td><td><span class="mono">chrome.storage.local</span></td></tr>
+              <tr><td>Per-tab URL mappings and “keep” flags</td><td>Remember which page a tab should show in the side panel</td><td><span class="mono">chrome.storage.session</span> (fallback: <span class="mono">chrome.storage.local</span>)</td></tr>
+              <tr><td>Global side-panel URL and “keep” flag</td><td>Keep a panel persistent across tabs/windows</td><td><span class="mono">chrome.storage.local</span></td></tr>
+              <tr><td>Theme preference (dark/light); scope (tab/global)</td><td>UI personalization</td><td><span class="mono">localStorage</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. How We Use the Stored Information</h2>
+        <p>The locally stored information is used solely to provide SideFlow’s core functionality—showing pages in the side panel,
+           managing favorites, and remembering your preferences. SideFlow does not send this data outside your browser.</p>
+      </section>
+
+      <section>
+        <h2>4. Permissions and Access</h2>
+        <p>To function, SideFlow requests the following Chrome permissions:</p>
+        <ul>
+          <li><strong>sidePanel</strong> — Used to open, configure, and display the side panel UI.</li>
+          <li><strong>tabs</strong> — Used to determine the active tab and keep the side panel in sync with your current tab.
+              Also used to activate a tab when you explicitly request it (e.g., launching a saved favorite).</li>
+          <li><strong>storage</strong> — Used to save favorites, panel mappings, and preferences on your device.</li>
+          <li><strong>Host permissions</strong> (<span class="mono">http://*/*</span>, <span class="mono">https://*/*</span>) —
+              Used to inject a lightweight navigation script and styles when a page is shown inside the side panel. This enables
+              Back/Forward/Refresh and a Favorites button within that page’s context. The script does not read or modify page
+              content beyond mounting the small toolbar required for navigation.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Third-Party Services</h2>
+        <p>When displaying a favorite or open-panel site, SideFlow may fetch a favicon from Google’s favicon service:
+           <a href="https://www.google.com/s2/favicons" rel="nofollow noopener" target="_blank">https://www.google.com/s2/favicons</a>.
+           This request includes only the site’s domain. Google may collect information in accordance with its own privacy policy.
+           SideFlow itself does not track or store this information.</p>
+      </section>
+
+      <section>
+        <h2>6. Data Sharing</h2>
+        <p>SideFlow does not sell, rent, or share user information. All data remains on your device unless you manually export or
+           share it using your browser tools.</p>
+      </section>
+
+      <section>
+        <h2>7. Security</h2>
+        <p>SideFlow stores data using Chrome’s storage APIs and does not transmit it elsewhere. Please ensure your device and
+           browser profile are secured.</p>
+      </section>
+
+      <section>
+        <h2>8. Your Choices and Controls</h2>
+        <ul>
+          <li><strong>Clearing Data:</strong> Remove favorites or reset global/per-tab mappings from the extension UI.</li>
+          <li><strong>Browser Controls:</strong> Remove the extension or clear Chrome’s storage to delete all stored data.</li>
+          <li><strong>Permissions:</strong> Use Chrome’s extension settings to view or modify permissions.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>9. Changes to This Policy</h2>
+        <p>Any updates to this policy will be reflected in the “Last Updated” date above. Continued use of SideFlow after changes
+           constitutes acceptance of the revised policy.</p>
+      </section>
+
+      <section>
+        <h2>10. Contact</h2>
+        <p>For questions about this policy or the extension, please open an issue or contact the developer through the SideFlow repository.</p>
+      </section>
+
+      <footer>© 2025 SideFlow</footer>
+    </article>
+  </div>
+</body>
+</html>
